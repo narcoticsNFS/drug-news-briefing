@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2026년 11월 월간 마약류 동향 리포트</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --slate: #475569;
+      --up: #dc2626;
+      --down: #2563eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .delta { font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .delta.up { color: var(--up); }
+    .delta.down { color: var(--down); }
+    .delta.flat { color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+    }
+    .summary-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .summary-list li { margin-bottom: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .vbar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      height: 170px;
+      padding: 12px 8px 4px;
+    }
+    .vbar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+    }
+    .vbar-num { font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .vbar-track {
+      flex: 1;
+      width: 100%;
+      max-width: 44px;
+      background: #eef2ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .vbar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      border-radius: 8px 8px 0 0;
+    }
+    .vbar-label { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 118px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .grid-3 .bar-row {
+      grid-template-columns: 88px 1fr 106px;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .wide-bars .bar-row {
+      grid-template-columns: 220px 1fr 130px;
+    }
+    .bar-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bar-track {
+      height: 10px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.indigo { background: var(--indigo); }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-fill.purple { background: var(--purple); }
+    .bar-fill.slate { background: var(--slate); }
+    .bar-val { text-align: right; font-size: 12px; white-space: nowrap; }
+    .bar-delta { margin-left: 5px; }
+
+    .kw-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .kw-rank { font-weight: 800; color: var(--accent); }
+    .kw-word { font-weight: 700; }
+    .kw-cnt { color: var(--muted); font-weight: 600; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    td.num { text-align: right; white-space: nowrap; }
+    td.nowrap { white-space: nowrap; }
+    .muted-row td { color: var(--muted); }
+    .chem-name { font-weight: 700; color: var(--text); }
+    .tags-cell { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin: 0 4px 2px 0;
+      white-space: nowrap;
+    }
+    .tag.noise { background: #f1f5f9; color: #64748b; }
+    .cat-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+      white-space: nowrap;
+    }
+    .site-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .site-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .site-name { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+    .site-ver { font-size: 12.5px; color: var(--text); font-family: ui-monospace, Consolas, monospace; }
+    .site-date { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .empty { color: var(--muted); font-size: 13px; }
+
+    .report-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .report-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .report-nav a, .report-nav button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .report-nav a:hover, .report-nav button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .site-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .report-nav { display: none; }
+      .card, .kpi-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="report-nav" aria-label="리포트 이동 메뉴">
+      <div class="report-nav-links">
+        <a href="../index.html">&larr; 일일 브리핑</a>
+        <a href="./index.html">정기 리포트 아카이브</a>
+      </div>
+      <button type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+    </nav>
+    <header class="hero">
+      <div class="hero-badge">MONTHLY REPORT · NFS DRUG BRIEFING</div>
+      <h1>2026년 11월 월간 마약류 동향 리포트</h1>
+      <div class="hero-meta">
+        <span>📅 대상 기간: 2026-11-01 ~ 2026-11-31</span>
+        <span>📊 비교 기간: 2026년 10월</span>
+        <span>🕒 생성 시각(KST): 2026-12-07T15:56+09:00</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">수집 기사 수</div>
+        <div class="kpi-val">669건</div>
+        <div class="kpi-sub"><span class='delta up'>▲ +53 (+8.6%)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">중복 제거 사건 수</div>
+        <div class="kpi-val">342건</div>
+        <div class="kpi-sub"><span class='delta down'>▼ -15 (-4.2%)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cayman 신규 물질</div>
+        <div class="kpi-val">27종</div>
+        <div class="kpi-sub"><span class='delta up'>▲ +5 (+22.7%)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">최다 언급 물질</div>
+        <div class="kpi-val" style="font-size:20px;">필로폰</div>
+        <div class="kpi-sub">사건 19건 언급</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">최다 위험 플래그</div>
+        <div class="kpi-val" style="font-size:20px;">청소년</div>
+        <div class="kpi-sub">사건 31건 감지</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. 핵심 요약 (Executive Summary)</h2>
+      <ul class="summary-list"><li>기간 내 수집된 마약류 관련 기사는 총 669건(중복 제거 사건 342건)으로, 직전 기간(2026년 10월, 357건) 대비 사건 기준 ▼ -15 (-4.2%) 변동했습니다.</li><li>언급된 주요 물질은 필로폰(19건), 대마(7건), 케타민(5건) 순으로 나타났습니다.</li><li>위험 플래그 기준으로는 청소년(31건), 의료용마약류(21건), 신종마약(11건) 관련 이슈가 두드러졌습니다.</li><li>Cayman New Products에서는 총 27종의 신규 물질이 감지되었으며, &#39;칸나비노이드/대마계&#39; 계열이 7종으로 가장 큰 비중을 차지했습니다.</li></ul>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2-1. 기간 내 사건 발생 추이</h2>
+        <div class="vbar-chart"><div class='vbar-col'><div class='vbar-num'>72</div><div class='vbar-track'><div class='vbar-fill' style='height:65%'></div></div><div class='vbar-label'>1주차</div></div><div class='vbar-col'><div class='vbar-num'>111</div><div class='vbar-track'><div class='vbar-fill' style='height:100%'></div></div><div class='vbar-label'>2주차</div></div><div class='vbar-col'><div class='vbar-num'>75</div><div class='vbar-track'><div class='vbar-fill' style='height:68%'></div></div><div class='vbar-label'>3주차</div></div><div class='vbar-col'><div class='vbar-num'>69</div><div class='vbar-track'><div class='vbar-fill' style='height:62%'></div></div><div class='vbar-label'>4주차</div></div><div class='vbar-col'><div class='vbar-num'>15</div><div class='vbar-track'><div class='vbar-fill' style='height:14%'></div></div><div class='vbar-label'>5주차</div></div></div>
+      </div>
+      <div class="card">
+        <h2>2-2. 주요 물질별 언급 현황 (사건 기준)</h2>
+        <div class='bar-row'><div class='bar-label' title='필로폰'>필로폰</div><div class='bar-track'><div class='bar-fill accent' style='width:100%'></div></div><div class='bar-val'><strong>19</strong><span class='bar-delta'><span class='delta up'>▲ +12 (+171.4%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='대마'>대마</div><div class='bar-track'><div class='bar-fill accent' style='width:37%'></div></div><div class='bar-val'><strong>7</strong><span class='bar-delta'><span class='delta down'>▼ -4 (-36.4%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='케타민'>케타민</div><div class='bar-track'><div class='bar-fill accent' style='width:26%'></div></div><div class='bar-val'><strong>5</strong><span class='bar-delta'><span class='delta up'>▲ +4 (+400.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='합성대마'>합성대마</div><div class='bar-track'><div class='bar-fill accent' style='width:11%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta flat'>신규</span></span></div></div><div class='bar-row'><div class='bar-label' title='에토미데이트'>에토미데이트</div><div class='bar-track'><div class='bar-fill accent' style='width:5%'></div></div><div class='bar-val'><strong>1</strong><span class='bar-delta'><span class='delta flat'>신규</span></span></div></div><div class='bar-row'><div class='bar-label' title='펜타닐'>펜타닐</div><div class='bar-track'><div class='bar-fill accent' style='width:5%'></div></div><div class='bar-val'><strong>1</strong><span class='bar-delta'><span class='delta flat'>0 (0.0%)</span></span></div></div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <h3>범죄유형 분포</h3>
+        <div class='bar-row'><div class='bar-label' title='단속'>단속</div><div class='bar-track'><div class='bar-fill indigo' style='width:100%'></div></div><div class='bar-val'><strong>116</strong><span class='bar-delta'><span class='delta up'>▲ +6 (+5.5%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='남용'>남용</div><div class='bar-track'><div class='bar-fill indigo' style='width:91%'></div></div><div class='bar-val'><strong>105</strong><span class='bar-delta'><span class='delta down'>▼ -15 (-12.5%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='밀수'>밀수</div><div class='bar-track'><div class='bar-fill indigo' style='width:59%'></div></div><div class='bar-val'><strong>68</strong><span class='bar-delta'><span class='delta down'>▼ -2 (-2.9%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='투약'>투약</div><div class='bar-track'><div class='bar-fill indigo' style='width:52%'></div></div><div class='bar-val'><strong>60</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+1.7%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='유통'>유통</div><div class='bar-track'><div class='bar-fill indigo' style='width:35%'></div></div><div class='bar-val'><strong>41</strong><span class='bar-delta'><span class='delta up'>▲ +25 (+156.2%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='운전'>운전</div><div class='bar-track'><div class='bar-fill indigo' style='width:28%'></div></div><div class='bar-val'><strong>33</strong><span class='bar-delta'><span class='delta up'>▲ +8 (+32.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='제조'>제조</div><div class='bar-track'><div class='bar-fill indigo' style='width:18%'></div></div><div class='bar-val'><strong>21</strong><span class='bar-delta'><span class='delta up'>▲ +13 (+162.5%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='폭행'>폭행</div><div class='bar-track'><div class='bar-fill indigo' style='width:9%'></div></div><div class='bar-val'><strong>10</strong><span class='bar-delta'><span class='delta down'>▼ -4 (-28.6%)</span></span></div></div>
+      </div>
+      <div class="card">
+        <h3>유입 · 유통경로</h3>
+        <div class='bar-row'><div class='bar-label' title='국제우편'>국제우편</div><div class='bar-track'><div class='bar-fill teal' style='width:100%'></div></div><div class='bar-val'><strong>12</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+9.1%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='공항'>공항</div><div class='bar-track'><div class='bar-fill teal' style='width:100%'></div></div><div class='bar-val'><strong>12</strong><span class='bar-delta'><span class='delta down'>▼ -6 (-33.3%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='텔레그램'>텔레그램</div><div class='bar-track'><div class='bar-fill teal' style='width:58%'></div></div><div class='bar-val'><strong>7</strong><span class='bar-delta'><span class='delta up'>▲ +6 (+600.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='전자담배'>전자담배</div><div class='bar-track'><div class='bar-fill teal' style='width:33%'></div></div><div class='bar-val'><strong>4</strong><span class='bar-delta'><span class='delta flat'>신규</span></span></div></div><div class='bar-row'><div class='bar-label' title='항만'>항만</div><div class='bar-track'><div class='bar-fill teal' style='width:17%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta down'>▼ -4 (-66.7%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='던지기'>던지기</div><div class='bar-track'><div class='bar-fill teal' style='width:17%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+100.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='해외직구'>해외직구</div><div class='bar-track'><div class='bar-fill teal' style='width:8%'></div></div><div class='bar-val'><strong>1</strong><span class='bar-delta'><span class='delta down'>▼ -1 (-50.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='다크웹'>다크웹</div><div class='bar-track'><div class='bar-fill teal' style='width:8%'></div></div><div class='bar-val'><strong>1</strong><span class='bar-delta'><span class='delta flat'>신규</span></span></div></div>
+      </div>
+      <div class="card">
+        <h3>위험 플래그</h3>
+        <div class='bar-row'><div class='bar-label' title='청소년'>청소년</div><div class='bar-track'><div class='bar-fill amber' style='width:100%'></div></div><div class='bar-val'><strong>31</strong><span class='bar-delta'><span class='delta up'>▲ +10 (+47.6%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='의료용마약류'>의료용마약류</div><div class='bar-track'><div class='bar-fill amber' style='width:68%'></div></div><div class='bar-val'><strong>21</strong><span class='bar-delta'><span class='delta down'>▼ -2 (-8.7%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='신종마약'>신종마약</div><div class='bar-track'><div class='bar-fill amber' style='width:35%'></div></div><div class='bar-val'><strong>11</strong><span class='bar-delta'><span class='delta flat'>신규</span></span></div></div><div class='bar-row'><div class='bar-label' title='대량압수'>대량압수</div><div class='bar-track'><div class='bar-fill amber' style='width:23%'></div></div><div class='bar-val'><strong>7</strong><span class='bar-delta'><span class='delta down'>▼ -2 (-22.2%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='집단투약'>집단투약</div><div class='bar-track'><div class='bar-fill amber' style='width:16%'></div></div><div class='bar-val'><strong>5</strong><span class='bar-delta'><span class='delta flat'>0 (0.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='사망'>사망</div><div class='bar-track'><div class='bar-fill amber' style='width:16%'></div></div><div class='bar-val'><strong>5</strong><span class='bar-delta'><span class='delta down'>▼ -1 (-16.7%)</span></span></div></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2-4. NFS 관할 연구소 권역별 분포</h2>
+        <div class='bar-row'><div class='bar-label' title='서울연구소'>서울연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:100%'></div></div><div class='bar-val'><strong>38</strong></div></div><div class='bar-row'><div class='bar-label' title='부산연구소'>부산연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:34%'></div></div><div class='bar-val'><strong>13</strong></div></div><div class='bar-row'><div class='bar-label' title='대전연구소'>대전연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:26%'></div></div><div class='bar-val'><strong>10</strong></div></div><div class='bar-row'><div class='bar-label' title='대구연구소'>대구연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:13%'></div></div><div class='bar-val'><strong>5</strong></div></div><div class='bar-row'><div class='bar-label' title='제주연구소'>제주연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:11%'></div></div><div class='bar-val'><strong>4</strong></div></div><div class='bar-row'><div class='bar-label' title='광주연구소'>광주연구소</div><div class='bar-track'><div class='bar-fill slate' style='width:4%'></div></div><div class='bar-val'><strong>1</strong></div></div>
+      </div>
+      <div class="card">
+        <h2>주요 지역 · 공항 Top 10</h2>
+        <div class='bar-row'><div class='bar-label' title='인천'>인천</div><div class='bar-track'><div class='bar-fill accent' style='width:100%'></div></div><div class='bar-val'><strong>16</strong></div></div><div class='bar-row'><div class='bar-label' title='부산'>부산</div><div class='bar-track'><div class='bar-fill accent' style='width:69%'></div></div><div class='bar-val'><strong>11</strong></div></div><div class='bar-row'><div class='bar-label' title='인천공항'>인천공항</div><div class='bar-track'><div class='bar-fill accent' style='width:50%'></div></div><div class='bar-val'><strong>8</strong></div></div><div class='bar-row'><div class='bar-label' title='수원'>수원</div><div class='bar-track'><div class='bar-fill accent' style='width:50%'></div></div><div class='bar-val'><strong>8</strong></div></div><div class='bar-row'><div class='bar-label' title='대전'>대전</div><div class='bar-track'><div class='bar-fill accent' style='width:38%'></div></div><div class='bar-val'><strong>6</strong></div></div><div class='bar-row'><div class='bar-label' title='서울'>서울</div><div class='bar-track'><div class='bar-fill accent' style='width:38%'></div></div><div class='bar-val'><strong>6</strong></div></div><div class='bar-row'><div class='bar-label' title='경기'>경기</div><div class='bar-track'><div class='bar-fill accent' style='width:31%'></div></div><div class='bar-val'><strong>5</strong></div></div><div class='bar-row'><div class='bar-label' title='제주'>제주</div><div class='bar-track'><div class='bar-fill accent' style='width:25%'></div></div><div class='bar-val'><strong>4</strong></div></div><div class='bar-row'><div class='bar-label' title='대구'>대구</div><div class='bar-track'><div class='bar-fill accent' style='width:19%'></div></div><div class='bar-val'><strong>3</strong></div></div><div class='bar-row'><div class='bar-label' title='천안'>천안</div><div class='bar-track'><div class='bar-fill accent' style='width:12%'></div></div><div class='bar-val'><strong>2</strong></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2-5. 수사 · 감식 주요 사건 하이라이트</h2>
+      <table>
+        <thead>
+          <tr><th style="width:70px;">보도 수</th><th style="width:100px;">날짜</th><th style="width:210px;">핵심 태그</th><th>대표 기사 제목</th></tr>
+        </thead>
+        <tbody><tr><td class='num'><strong>15건</strong></td><td class='nowrap'>2026-11-10</td><td><span class="tag">유통</span><span class="tag">밀수</span></td><td class='title-cell'>수원서 호주발 마약 &#39;러쉬&#39; 밀수·유통 일당 19명 검거</td></tr><tr><td class='num'><strong>11건</strong></td><td class='nowrap'>2026-11-30</td><td><span class="tag">운전</span><span class="tag">단속</span></td><td class='title-cell'>경북경찰, 연말연시 음주·약물운전 특별단속</td></tr><tr><td class='num'><strong>8건</strong></td><td class='nowrap'>2026-11-13</td><td><span class="tag">제조</span><span class="tag">단속</span></td><td class='title-cell'>국내 첫 야바 제조 태국인 총책 검거…16명 적발</td></tr><tr><td class='num'><strong>7건</strong></td><td class='nowrap'>2026-11-12</td><td><span class="tag">유통</span><span class="tag">제조</span></td><td class='title-cell'>14억 상당 국내 첫 합성마약 제조…타이인 중심 유통조직 16명 검거</td></tr><tr><td class='num'><strong>6건</strong></td><td class='nowrap'>2026-11-09</td><td><span class="tag">제조</span><span class="tag">단속</span></td><td class='title-cell'>대학가 원룸서 마약 제조 시도…외국인 66명 검거</td></tr><tr><td class='num'><strong>6건</strong></td><td class='nowrap'>2026-11-11</td><td><span class="tag">신종마약</span></td><td class='title-cell'>수원, 신종 마약 러쉬 밀반입 유통책 무더기 검거</td></tr><tr><td class='num'><strong>6건</strong></td><td class='nowrap'>2026-11-26</td><td><span class="tag">운전</span></td><td class='title-cell'>&#39;반포대교 약물운전 추락&#39; 포르쉐 운전자, 징역 4년 구형</td></tr><tr><td class='num'><strong>5건</strong></td><td class='nowrap'>2026-11-06</td><td><span class="tag">청소년</span></td><td class='title-cell'>해외서 감기약 들여왔다가 &#39;무기 또는 5년 이상&#39;...마약류 반입 10대, 4년 새 11.5배</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2-6. 전체 보도량 Top 10 사건</h2>
+      <table>
+        <thead>
+          <tr><th style="width:50px;">순위</th><th style="width:70px;">보도 수</th><th style="width:100px;">날짜</th><th style="width:120px;">언론사</th><th>대표 기사 제목</th></tr>
+        </thead>
+        <tbody><tr class='muted-row'><td class='num'>1</td><td class='num'><strong>17건</strong></td><td class='nowrap'>2026-11-19</td><td class='nowrap'>Queen 이코노미퀸</td><td class='title-cell'>마약 집행유예 중 또 음주운전…남태현, 항소심서 결국 구속 <span class="tag noise">배경언급</span></td></tr><tr class=''><td class='num'>2</td><td class='num'><strong>15건</strong></td><td class='nowrap'>2026-11-10</td><td class='nowrap'>일간경기</td><td class='title-cell'>수원서 호주발 마약 &#39;러쉬&#39; 밀수·유통 일당 19명 검거</td></tr><tr class=''><td class='num'>3</td><td class='num'><strong>14건</strong></td><td class='nowrap'>2026-11-09</td><td class='nowrap'>일간경기</td><td class='title-cell'>대학가서 마약 유통·투약..외국인 유학생 66명 무더기 검거</td></tr><tr class='muted-row'><td class='num'>4</td><td class='num'><strong>12건</strong></td><td class='nowrap'>2026-11-19</td><td class='nowrap'>JTBC</td><td class='title-cell'>마약 집유중 시속 182㎞ ‘음주운전’ 남태현 2심도 실형…&quot;도주 우려&quot; 법정구속 <span class="tag noise">배경언급</span></td></tr><tr class=''><td class='num'>5</td><td class='num'><strong>11건</strong></td><td class='nowrap'>2026-11-30</td><td class='nowrap'>뉴시스</td><td class='title-cell'>경북경찰, 연말연시 음주·약물운전 특별단속</td></tr><tr class=''><td class='num'>6</td><td class='num'><strong>9건</strong></td><td class='nowrap'>2026-11-17</td><td class='nowrap'>Chosunbiz</td><td class='title-cell'>친구·연인에게 마약 권유… 투약·유통 일당 86명 무더기 검거</td></tr><tr class=''><td class='num'>7</td><td class='num'><strong>8건</strong></td><td class='nowrap'>2026-11-06</td><td class='nowrap'>울산일보</td><td class='title-cell'>마약에 취해 ‘묻지마 폭행’...차로 위협한 50대 징역 6년</td></tr><tr class=''><td class='num'>8</td><td class='num'><strong>8건</strong></td><td class='nowrap'>2026-11-13</td><td class='nowrap'>강원일보</td><td class='title-cell'>국내 첫 야바 제조 태국인 총책 검거…16명 적발</td></tr><tr class=''><td class='num'>9</td><td class='num'><strong>7건</strong></td><td class='nowrap'>2026-11-11</td><td class='nowrap'>농민신문</td><td class='title-cell'>동물 마취제 빼돌려 92차례 투약…수의사, 마약류 불법 사용 적발</td></tr><tr class=''><td class='num'>10</td><td class='num'><strong>7건</strong></td><td class='nowrap'>2026-11-12</td><td class='nowrap'>한겨레</td><td class='title-cell'>14억 상당 국내 첫 합성마약 제조…타이인 중심 유통조직 16명 검거</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2-7. 핵심 키워드 Top 15 (일반어 제외)</h2>
+      <div class="kw-grid"><div class='kw-chip'><span class='kw-rank'>1</span><span class='kw-word'>투약</span><span class='kw-cnt'>104</span><span class='delta down'>▼ -8 (-7.1%)</span></div><div class='kw-chip'><span class='kw-rank'>2</span><span class='kw-word'>밀수</span><span class='kw-cnt'>76</span><span class='delta down'>▼ -40 (-34.5%)</span></div><div class='kw-chip'><span class='kw-rank'>3</span><span class='kw-word'>운전</span><span class='kw-cnt'>63</span><span class='delta up'>▲ +10 (+18.9%)</span></div><div class='kw-chip'><span class='kw-rank'>4</span><span class='kw-word'>유통</span><span class='kw-cnt'>63</span><span class='delta up'>▲ +43 (+215.0%)</span></div><div class='kw-chip'><span class='kw-rank'>5</span><span class='kw-word'>중독</span><span class='kw-cnt'>61</span><span class='delta down'>▼ -4 (-6.2%)</span></div><div class='kw-chip'><span class='kw-rank'>6</span><span class='kw-word'>음주</span><span class='kw-cnt'>60</span><span class='delta up'>▲ +46 (+328.6%)</span></div><div class='kw-chip'><span class='kw-rank'>7</span><span class='kw-word'>제조</span><span class='kw-cnt'>56</span><span class='delta up'>▲ +35 (+166.7%)</span></div><div class='kw-chip'><span class='kw-rank'>8</span><span class='kw-word'>약물운전</span><span class='kw-cnt'>50</span><span class='delta up'>▲ +41 (+455.6%)</span></div><div class='kw-chip'><span class='kw-rank'>9</span><span class='kw-word'>반입</span><span class='kw-cnt'>48</span><span class='delta up'>▲ +33 (+220.0%)</span></div><div class='kw-chip'><span class='kw-rank'>10</span><span class='kw-word'>필로폰</span><span class='kw-cnt'>40</span><span class='delta up'>▲ +18 (+81.8%)</span></div><div class='kw-chip'><span class='kw-rank'>11</span><span class='kw-word'>관세청</span><span class='kw-cnt'>37</span><span class='delta down'>▼ -17 (-31.5%)</span></div><div class='kw-chip'><span class='kw-rank'>12</span><span class='kw-word'>청소년</span><span class='kw-cnt'>34</span><span class='delta up'>▲ +25 (+277.8%)</span></div><div class='kw-chip'><span class='kw-rank'>13</span><span class='kw-word'>법정</span><span class='kw-cnt'>34</span><span class='delta up'>▲ +32 (+1600.0%)</span></div><div class='kw-chip'><span class='kw-rank'>14</span><span class='kw-word'>예방</span><span class='kw-cnt'>33</span><span class='delta down'>▼ -15 (-31.2%)</span></div><div class='kw-chip'><span class='kw-rank'>15</span><span class='kw-word'>야바</span><span class='kw-cnt'>30</span><span class='delta flat'>신규</span></div></div>
+    </section>
+
+    <section class="card wide-bars">
+      <h2>3-1. Cayman 신규 물질 세분화 카테고리 분포 (총 27종)</h2>
+      <div class='bar-row'><div class='bar-label' title='칸나비노이드/대마계'>칸나비노이드/대마계</div><div class='bar-track'><div class='bar-fill purple' style='width:100%'></div></div><div class='bar-val'><strong>7</strong><span class='bar-delta'><span class='delta up'>▲ +4 (+133.3%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='오피오이드'>오피오이드</div><div class='bar-track'><div class='bar-fill purple' style='width:100%'></div></div><div class='bar-val'><strong>7</strong><span class='bar-delta'><span class='delta flat'>0 (0.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='에토미데이트·마취제/동물용 진정제'>에토미데이트·마취제/동물용 진정제</div><div class='bar-track'><div class='bar-fill purple' style='width:57%'></div></div><div class='bar-val'><strong>4</strong><span class='bar-delta'><span class='delta up'>▲ +3 (+300.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='벤조디아제핀'>벤조디아제핀</div><div class='bar-track'><div class='bar-fill purple' style='width:29%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+100.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='크라톰/미트라기닌'>크라톰/미트라기닌</div><div class='bar-track'><div class='bar-fill purple' style='width:29%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+100.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='기타/미분류'>기타/미분류</div><div class='bar-track'><div class='bar-fill purple' style='width:29%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta up'>▲ +1 (+100.0%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='환각제/트립타민·리서그아마이드'>환각제/트립타민·리서그아마이드</div><div class='bar-track'><div class='bar-fill purple' style='width:29%'></div></div><div class='bar-val'><strong>2</strong><span class='bar-delta'><span class='delta down'>▼ -1 (-33.3%)</span></span></div></div><div class='bar-row'><div class='bar-label' title='합성 캐치논'>합성 캐치논</div><div class='bar-track'><div class='bar-fill purple' style='width:14%'></div></div><div class='bar-val'><strong>1</strong><span class='bar-delta'><span class='delta down'>▼ -1 (-50.0%)</span></span></div></div>
+    </section>
+
+    <section class="card">
+      <h2>3-2. 기간 내 Cayman 신규 등재 물질 전체 목록</h2>
+      <table>
+        <thead>
+          <tr><th style="width:105px;">최초 감지일</th><th style="width:200px;">세분화 계열</th><th>물질명 (Product Name)</th><th>보조 태그</th></tr>
+        </thead>
+        <tbody><tr><td class='nowrap'>2026-11-25</td><td class='nowrap'><span class='cat-pill'>벤조디아제핀</span></td><td class='chem-name'>Ethylmidazolam</td><td class='tags-cell'>benzodiazepine</td></tr><tr><td class='nowrap'>2026-11-25</td><td class='nowrap'><span class='cat-pill'>크라톰/미트라기닌</span></td><td class='chem-name'>10-fluoro-7-hydroxy Mitragynine</td><td class='tags-cell'>kratom_mitragynine;metabolite</td></tr><tr><td class='nowrap'>2026-11-25</td><td class='nowrap'><span class='cat-pill'>크라톰/미트라기닌</span></td><td class='chem-name'>10-fluoro Mitragynine</td><td class='tags-cell'>kratom_mitragynine</td></tr><tr><td class='nowrap'>2026-11-25</td><td class='nowrap'><span class='cat-pill'>에토미데이트·마취제/동물용 진정제</span></td><td class='chem-name'>(±)-Brotomidate</td><td class='tags-cell'>anesthetic_vet_sedative</td></tr><tr><td class='nowrap'>2026-11-24</td><td class='nowrap'><span class='cat-pill'>에토미데이트·마취제/동물용 진정제</span></td><td class='chem-name'>Medetomidine- 13 C-d 3 (hydro chloride) (CRM)</td><td class='tags-cell'>anesthetic_vet_sedative;analytical_standard</td></tr><tr><td class='nowrap'>2026-11-21</td><td class='nowrap'><span class='cat-pill'>에토미데이트·마취제/동물용 진정제</span></td><td class='chem-name'>Methoxycarbonyl Etomidate</td><td class='tags-cell'>anesthetic_vet_sedative</td></tr><tr><td class='nowrap'>2026-11-20</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>(−)-4-(Fenchol)-1-(1&#39;,1&#39;-dimethylheptyl)-3,5-dimethoxybenzene</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-19</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>9(S)-Hexahydrocannabinol tert -butyldimethylsilyl ether</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-18</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>N-Desmethyl Methiodone (hydrochloride)</td><td class='tags-cell'>opioid;metabolite</td></tr><tr><td class='nowrap'>2026-11-17</td><td class='nowrap'><span class='cat-pill'>벤조디아제핀</span></td><td class='chem-name'>Ethyl bromazolam (CRM)</td><td class='tags-cell'>benzodiazepine;analytical_standard</td></tr><tr><td class='nowrap'>2026-11-14</td><td class='nowrap'><span class='cat-pill'>기타/미분류</span></td><td class='chem-name'>Ashwagandha Analyte Mixture</td><td class='tags-cell'>other</td></tr><tr><td class='nowrap'>2026-11-14</td><td class='nowrap'><span class='cat-pill'>환각제/트립타민·리서그아마이드</span></td><td class='chem-name'>4-hydroxy EcPT</td><td class='tags-cell'>psychedelic;metabolite</td></tr><tr><td class='nowrap'>2026-11-11</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>N-Pyrrolidino 4&#39;-propyl Desnitazene (hydrochloride)</td><td class='tags-cell'>opioid</td></tr><tr><td class='nowrap'>2026-11-11</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>HU-433</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-11</td><td class='nowrap'><span class='cat-pill'>합성 캐치논</span></td><td class='chem-name'>3-methyl-N-Isopropylcathinone (hydrochloride)</td><td class='tags-cell'>synthetic_cathinone</td></tr><tr><td class='nowrap'>2026-11-10</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>Δ 9 -THCHA-A</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-10</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>N-Pyrrolidino 4&#39;-methyl Desnitazene (hydrochloride)</td><td class='tags-cell'>opioid</td></tr><tr><td class='nowrap'>2026-11-10</td><td class='nowrap'><span class='cat-pill'>환각제/트립타민·리서그아마이드</span></td><td class='chem-name'>Mesembrine (CRM)</td><td class='tags-cell'>psychedelic;analytical_standard</td></tr><tr><td class='nowrap'>2026-11-10</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>4&#39;-hydroxy Nitazene (CRM)</td><td class='tags-cell'>opioid;metabolite;analytical_standard</td></tr><tr><td class='nowrap'>2026-11-07</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>R-6890 (hydro chloride)</td><td class='tags-cell'>opioid</td></tr><tr><td class='nowrap'>2026-11-06</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>9(R)-Hexahydrocannabinol tert -butyldimethylsilyl ether</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-06</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>4-AP-1-ethyl Carbamate</td><td class='tags-cell'>opioid</td></tr><tr><td class='nowrap'>2026-11-04</td><td class='nowrap'><span class='cat-pill'>오피오이드</span></td><td class='chem-name'>Phenampromide (hydro chloride)</td><td class='tags-cell'>opioid</td></tr><tr><td class='nowrap'>2026-11-04</td><td class='nowrap'><span class='cat-pill'>에토미데이트·마취제/동물용 진정제</span></td><td class='chem-name'>Dexmedetomidine (hydrobromide)</td><td class='tags-cell'>anesthetic_vet_sedative</td></tr><tr><td class='nowrap'>2026-11-04</td><td class='nowrap'><span class='cat-pill'>기타/미분류</span></td><td class='chem-name'>DC-TEADin02</td><td class='tags-cell'>other</td></tr><tr><td class='nowrap'>2026-11-04</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>(+)-Canna bidiolic Acid</td><td class='tags-cell'>cannabinoid</td></tr><tr><td class='nowrap'>2026-11-03</td><td class='nowrap'><span class='cat-pill'>칸나비노이드/대마계</span></td><td class='chem-name'>cis -(+)-Canna bidiolic Acid</td><td class='tags-cell'>cannabinoid</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3-3. 감시 사이트 기준 버전 및 기간 내 변경 이력</h2>
+      <div class="site-grid"><div class='site-card'><div class='site-name'>SWGDRUG 홈</div><div class='site-ver'>SWGDRUG Recommendations v8.3 (approved September 1, 2026)<br>SWGDRUG MS Library v3.14 (dated January 22, 2025)</div><div class='site-date'>확인일: 2026-12-07</div></div><div class='site-card'><div class='site-name'>Cayman CSL Library</div><div class='site-ver'>CSL Library version: 2026-09-04 (v04092026)</div><div class='site-date'>확인일: 2026-12-07</div></div></div>
+      <h3 style='margin:16px 0 8px;font-size:14px;color:var(--slate);'>기간 내 SWGDRUG / Cayman CSL 변경 이력</h3><table><thead><tr><th style='width:105px;'>감지일</th><th style='width:240px;'>감시 사이트</th><th>추가/변경 내역</th></tr></thead><tbody><tr><td class='nowrap'>2026-11-11</td><td class='nowrap'>SWGDRUG 홈</td><td>SWGDRUG Recommendations v8.3 (approved September 1, 2026)</td></tr></tbody></table>
+    </section>
+  </div>
+</body>
+</html>
